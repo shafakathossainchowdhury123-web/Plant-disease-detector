@@ -1,0 +1,7 @@
+tensorflow==2.20.0
+gradio==5.11.0
+gradio_client>=1.3.0
+huggingface_hub>=0.25.1
+pydantic<2.10
+numpy
+Pillow
