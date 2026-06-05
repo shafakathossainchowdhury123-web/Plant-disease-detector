@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare AI</title>
+    <link rel="icon" href="../static/images/logo.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+<div class="bg-blur blur1"></div>
+<div class="bg-blur blur2"></div>
+
+<nav class="navbar custom-nav">
+    <div class="container">
+        <a class="navbar-brand logo" href="#">
+            <img src="../static/images/logo.svg" width="40" alt="PlantCare Logo">
+            <span>PlantCare AI</span>
+        </a>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Detection</a>
+            <a href="#">About</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <div class="hero-left">
+
+            <div class="tag">
+                <i class="fa-solid fa-microchip"></i>
+                Transfer Learning Powered
+            </div>
+
+            <h1>
+                AI Plant Disease
+                <span>Recognition System</span>
+            </h1>
+
+            <p>
+                Upload a crop image and let the neural network
+                analyze diseases instantly using deep learning.
+            </p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h2>98%</h2>
+                    <p>Accuracy</p>
+                </div>
+                <div class="stat-card">
+                    <h2>50+</h2>
+                    <p>Diseases</p>
+                </div>
+                <div class="stat-card">
+                    <h2>24/7</h2>
+                    <p>Detection</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="upload-card">
+            <form action="/upload/" method="POST" enctype="multipart/form-data">
+
+                <div class="upload-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+
+                <h2>Upload Leaf Image</h2>
+
+                <p class="upload-text">PNG or JPG supported</p>
+
+                <label class="custom-file-upload">
+                    <input type="file" accept="image/png, image/jpeg" name="img" required>
+                    <i class="fa-solid fa-image"></i>
+                    Choose Image
+                </label>
+
+                <button type="submit" class="upload-btn">
+                    Analyze Disease
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    {% if result %}
+    <div class="result-container">
+        <div class="result-box">
+
+            <div class="result-img-container">
+                <img src="{{imagepath}}" alt="Uploaded plant image" class="result-image">
+            </div>
+
+            <div class="result-text">
+
+                <div class="prediction-badge">
+                    AI Prediction
+                </div>
+
+                <h2>{{prediction['name']}}</h2>
+
+                <div class="info-card">
+                    <h4>Cause</h4>
+                    <p>{{prediction['cause']}}</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Suggested Cure</h4>
+                    <p>{{prediction['cure']}}</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</section>
+
+<script src="../static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
